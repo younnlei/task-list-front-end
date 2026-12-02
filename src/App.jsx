@@ -10,6 +10,19 @@ const getAllTasksAPI = () => {
     .then(response => response.data);
 };
 
+// Patch req
+const toggleTaskAPI = (id, isComplete) => {
+  if (isComplete) {
+    return axios.patch(
+      `${kbaseURL}/tasks/${id}/mark_incomplete`
+    );
+  } else {
+    return axios.patch(
+      `${kbaseURL}/tasks/${id}/mark_complete`
+    );
+  }
+};
+
 const convertFromAPI = apiTask => {
   const newTask = {
     ...apiTask,
@@ -33,14 +46,21 @@ const App = () => {
       });
   };
 
-  // is complete
+  // is complete - modified
   const handleTaskOnClick = (id) => {
-    setTaskData(taskData => taskData.map(task => {
-      if (task.id === id) {
-        return { ...task, isComplete: !task.isComplete };
-      }
-      return task;
-    }));
+    const selectedTask = taskData.find(task => task.id === id);
+
+    if (!selectedTask) {
+      return;
+    }
+
+    toggleTaskAPI(id, selectedTask.isComplete)
+      .then(() => {
+        return getAllTasks();
+      })
+      .catch(error => {
+        console.error(error);
+      });
   };
 
   // Delete function
