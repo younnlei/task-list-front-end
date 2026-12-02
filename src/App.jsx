@@ -25,6 +25,18 @@ const toggleTaskAPI = (id, isComplete) => {
   }
 };
 
+// Create a Task
+const createTaskAPI = ({ title, description = '', completedAt }) => {
+  const requestData = { title, description };
+
+  if (completedAt !== undefined) {
+    requestData['completed_at'] = completedAt;
+  }
+
+  return axios.post(`${kbaseURL}/tasks`, requestData)
+    .then(response => convertFromAPI(response.data));
+};
+
 // Delete req
 const deleteTaskAPI = (id) => {
   return axios.delete(`${kbaseURL}/tasks/${id}`);
@@ -67,6 +79,14 @@ const App = () => {
       })
       .catch(error => {
         console.error(error);
+      });
+  };
+
+  // New Task
+  const handleNewTask = (data) => {
+    createTaskAPI(data)
+      .then(newTask => {
+        setTaskData(taskData => [...taskData, newTask]);
       });
   };
 
