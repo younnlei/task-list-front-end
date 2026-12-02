@@ -14,11 +14,13 @@ const getAllTasksAPI = () => {
 const toggleTaskAPI = (id, isComplete) => {
   if (isComplete) {
     return axios.patch(
-      `${kbaseURL}/tasks/${id}/mark_incomplete`
+      `${kbaseURL}/tasks/${id}/mark_incomplete`,
+      {} 
     );
   } else {
     return axios.patch(
-      `${kbaseURL}/tasks/${id}/mark_complete`
+      `${kbaseURL}/tasks/${id}/mark_complete`,
+      {} 
     );
   }
 };
