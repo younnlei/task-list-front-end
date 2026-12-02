@@ -23,6 +23,11 @@ const toggleTaskAPI = (id, isComplete) => {
   }
 };
 
+// Delete req
+const deleteTaskAPI = (id) => {
+  return axios.delete(`${kbaseURL}/tasks/${id}`);
+};
+
 const convertFromAPI = apiTask => {
   const newTask = {
     ...apiTask,
@@ -65,7 +70,13 @@ const App = () => {
 
   // Delete function
   const handleDeleteTask = (id) => {
-    setTaskData(taskData => taskData.filter(task => task.id !== id));
+    deleteTaskAPI(id)
+      .then(() => {
+        setTaskData(taskData => taskData.filter(task => task.id !== id));
+      })
+      .catch(error => {
+        console.error(error);
+      });
   };
 
   useEffect(() => {
