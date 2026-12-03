@@ -75,7 +75,15 @@ const App = () => {
 
     toggleTaskAPI(id, selectedTask.isComplete)
       .then(() => {
-        return getAllTasks();
+        setTaskData(taskData => taskData.map(task => {
+          if (task.id === id) {
+            return {
+              ...task,
+              isComplete: !selectedTask.isComplete
+            };
+          }
+          return task;
+        }));
       })
       .catch(error => {
         console.error(error);
