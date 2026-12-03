@@ -2,6 +2,8 @@ import TaskList from './components/TaskList.jsx';
 import './App.css';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import NewTaskForm from './components/NewTaskForm';
+
 
 const kbaseURL = 'https://ada-task-list-api.onrender.com';
 
@@ -15,26 +17,22 @@ const toggleTaskAPI = (id, isComplete) => {
   if (isComplete) {
     return axios.patch(
       `${kbaseURL}/tasks/${id}/mark_incomplete`,
-      {} 
+      {}
     );
   } else {
     return axios.patch(
       `${kbaseURL}/tasks/${id}/mark_complete`,
-      {} 
+      {}
     );
   }
 };
 
 // Create a Task
-const createTaskAPI = ({ title, description = '', completedAt }) => {
+const createTaskAPI = ({ title, description = '' }) => {
   const requestData = { title, description };
 
-  if (completedAt !== undefined) {
-    requestData['completed_at'] = completedAt;
-  }
-
   return axios.post(`${kbaseURL}/tasks`, requestData)
-    .then(response => convertFromAPI(response.data));
+    .then(response => convertFromAPI(response.data.task));
 };
 
 // Delete req
@@ -109,6 +107,7 @@ const App = () => {
       });
   };
 
+
   useEffect(() => {
     getAllTasks();
   }, []);
@@ -119,7 +118,11 @@ const App = () => {
         <h1>Ada&apos;s Task List</h1>
       </header>
       <main>
-        <div>{<TaskList tasks={taskData} onClickTask={handleTaskOnClick} onDeleteTask={handleDeleteTask}/>}</div>
+        <div>
+          {<NewTaskForm onNewTask={handleNewTask} />}
+          {<TaskList tasks={taskData} onClickTask={handleTaskOnClick} onDeleteTask={handleDeleteTask} />}
+        </div>
+
       </main>
     </div>
   );
